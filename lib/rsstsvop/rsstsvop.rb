@@ -46,12 +46,7 @@ module Rsstsvop
     end
 
     def read_from_file_to_array
-      @content_array = []
-      File.open(@fname, "r", { encoding: "BOM|UTF-8" }) do |f|
-        until (l = f.gets).nil?
-          @content_array << l.chomp!
-        end
-      end
+      @content_array = File.readlines(@fname, encoding: "BOM|UTF-8", chomp: true)
 
       self
     end
